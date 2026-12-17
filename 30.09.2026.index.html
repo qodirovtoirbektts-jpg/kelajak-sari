@@ -1,792 +1,661 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>AutoParts Uz | Avto Zapchastlar</title>
-
-<style>
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
-    font-family: Arial, sans-serif;
-}
-
-body {
-    background: #f3f5f7;
-    color: #222;
-}
-
-/* HEADER */
-
-header {
-    background: #111827;
-    color: white;
-    padding: 18px 5%;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
-
-.logo {
-    font-size: 25px;
-    font-weight: bold;
-}
-
-.logo span {
-    color: #ff3b30;
-}
-
-.search {
-    flex: 1;
-    max-width: 600px;
-}
-
-.search input {
-    width: 100%;
-    padding: 13px 18px;
-    border-radius: 25px;
-    border: none;
-    outline: none;
-    font-size: 15px;
-}
-
-.cart {
-    background: #ff3b30;
-    padding: 12px 18px;
-    border-radius: 25px;
-    cursor: pointer;
-}
-
-/* HERO */
-
-.hero {
-    background:
-    linear-gradient(rgba(0,0,0,.65), rgba(0,0,0,.65)),
-    url("https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=1600&q=80");
-
-    background-size: cover;
-    background-position: center;
-
-    color: white;
-    padding: 90px 5%;
-}
-
-.hero h1 {
-    font-size: 45px;
-    margin-bottom: 15px;
-}
-
-.hero p {
-    font-size: 19px;
-    margin-bottom: 25px;
-}
-
-.hero button {
-    background: #ff3b30;
-    color: white;
-    border: none;
-    padding: 15px 28px;
-    border-radius: 8px;
-    font-size: 16px;
-    cursor: pointer;
-}
-
-/* CATEGORY */
-
-.categories {
-    padding: 35px 5%;
-}
-
-.categories h2 {
-    margin-bottom: 20px;
-}
-
-.category-list {
-    display: flex;
-    gap: 12px;
-    flex-wrap: wrap;
-}
-
-.category {
-    background: white;
-    padding: 13px 20px;
-    border-radius: 8px;
-    cursor: pointer;
-    border: 1px solid #ddd;
-}
-
-.category:hover {
-    background: #ff3b30;
-    color: white;
-}
-
-/* PRODUCTS */
-
-.products {
-    padding: 10px 5% 50px;
-}
-
-.products h2 {
-    margin-bottom: 25px;
-}
-
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-    gap: 22px;
-}
-
-.product {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0,0,0,.08);
-    transition: .3s;
-}
-
-.product:hover {
-    transform: translateY(-5px);
-}
-
-.product img {
-    width: 100%;
-    height: 190px;
-    object-fit: cover;
-}
-
-.product-info {
-    padding: 16px;
-}
-
-.product-info h3 {
-    margin-bottom: 8px;
-}
-
-.product-info p {
-    color: #666;
-    font-size: 14px;
-    margin-bottom: 12px;
-}
-
-.price {
-    font-size: 20px;
-    font-weight: bold;
-    color: #e53935;
-    margin-bottom: 13px;
-}
-
-.product button {
-    width: 100%;
-    padding: 12px;
-    border: none;
-    background: #111827;
-    color: white;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-.product button:hover {
-    background: #ff3b30;
-}
-
-/* CONTACT */
-
-.contact {
-    background: #111827;
-    color: white;
-    padding: 45px 5%;
-}
-
-.contact h2 {
-    margin-bottom: 20px;
-}
-
-.contact p {
-    margin: 10px 0;
-}
-
-/* FOOTER */
-
-footer {
-    background: #080b11;
-    color: #aaa;
-    text-align: center;
-    padding: 20px;
-}
-
-/* CART */
-
-.cart-box {
-    position: fixed;
-    right: -400px;
-    top: 0;
-    width: 360px;
-    height: 100%;
-    background: white;
-    z-index: 200;
-    box-shadow: -5px 0 20px rgba(0,0,0,.2);
-    padding: 25px;
-    transition: .4s;
-}
-
-.cart-box.active {
-    right: 0;
-}
-
-.cart-box h2 {
-    margin-bottom: 20px;
-}
-
-.close {
-    float: right;
-    cursor: pointer;
-    font-size: 25px;
-}
-
-.cart-item {
-    padding: 12px 0;
-    border-bottom: 1px solid #ddd;
-}
-
-.total {
-    font-size: 20px;
-    font-weight: bold;
-    margin-top: 20px;
-}
-
-.order {
-    margin-top: 20px;
-    width: 100%;
-    padding: 14px;
-    background: #25d366;
-    color: white;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-}
-
-/* MOBILE */
-
-@media(max-width:700px) {
-
-    header {
-        flex-wrap: wrap;
-    }
-
-    .logo {
-        font-size: 20px;
-    }
-
-    .search {
-        order: 3;
-        width: 100%;
-        max-width: none;
-    }
-
-    .hero h1 {
-        font-size: 32px;
-    }
-
-    .cart-box {
-        width: 100%;
-        right: -100%;
-    }
-
-}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoParts Uz — Avtomobil ehtiyot qismlari do‘koni</title>
+    <meta name="description" content="Chevrolet, Kia, Hyundai va Toyota avtomobillari uchun original va sertifikatlangan ehtiyot qismlar. Namangan va O‘zbekiston bo‘ylab tezkor yetkazib berish.">
+    <link rel="stylesheet" href="styles.css">
 </head>
-
 <body>
-
-<header>
-
-    <div class="logo">
-        AUTO<span>PARTS</span>
-    </div>
-
-    <div class="search">
-        <input
-        type="text"
-        id="searchInput"
-        placeholder="Zapchast qidirish..."
-        onkeyup="searchProducts()">
-    </div>
-
-    <div class="cart" onclick="openCart()">
-        🛒 Savat (<span id="cartCount">0</span>)
-    </div>
-
-</header>
-
-
-<section class="hero">
-
-    <h1>Avtomobil zapchastlari</h1>
-
-    <p>
-        Sifatli ehtiyot qismlar.
-        Qulay narxlar. Tez yetkazib berish.
-    </p>
-
-    <button onclick="scrollToProducts()">
-        Mahsulotlarni ko‘rish
-    </button>
-
-</section>
-
-
-<section class="categories">
-
-<h2>Kategoriyalar</h2>
-
-<div class="category-list">
-
-<div class="category" onclick="filterProducts('Dvigatel')">
-⚙️ Dvigatel
-</div>
-
-<div class="category" onclick="filterProducts('Tormoz')">
-🛑 Tormoz tizimi
-</div>
-
-<div class="category" onclick="filterProducts('Elektr')">
-🔋 Elektr
-</div>
-
-<div class="category" onclick="filterProducts('Filtr')">
-🛢 Filtrlar
-</div>
-
-<div class="category" onclick="filterProducts('Kuzov')">
-🚗 Kuzov
-</div>
-
-<div class="category" onclick="filterProducts('Moy')">
-🛠 Moy va suyuqliklar
-</div>
-
-<div class="category" onclick="showAll()">
-Barchasi
-</div>
-
-</div>
-
-</section>
-
-
-<section class="products" id="products">
-
-<h2>Ommabop mahsulotlar</h2>
-
-<div class="product-grid" id="productGrid">
-
-
-<div class="product" data-category="Filtr">
-
-<img src="https://images.unsplash.com/photo-1625047509248-ec889cbff17f?auto=format&fit=crop&w=600&q=80">
-
-<div class="product-info">
-
-<h3>Moy filtri</h3>
-
-<p>Yuqori sifatli avtomobil moy filtri</p>
-
-<div class="price">85 000 so‘m</div>
-
-<button onclick="addToCart('Moy filtri',85000)">
-🛒 Savatga qo‘shish
-</button>
-
-</div>
-</div>
-
-
-<div class="product" data-category="Tormoz">
-
-<img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80">
-
-<div class="product-info">
-
-<h3>Tormoz kolodkasi</h3>
-
-<p>Old tormoz kolodkasi</p>
-
-<div class="price">320 000 so‘m</div>
-
-<button onclick="addToCart('Tormoz kolodkasi',320000)">
-🛒 Savatga qo‘shish
-</button>
-
-</div>
-</div>
-
-
-<div class="product" data-category="Dvigatel">
-
-<img src="https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80">
-
-<div class="product-info">
-
-<h3>Generator</h3>
-
-<p>Avtomobil generatori</p>
-
-<div class="price">1 250 000 so‘m</div>
-
-<button onclick="addToCart('Generator',1250000)">
-🛒 Savatga qo‘shish
-</button>
-
-</div>
-</div>
-
-
-<div class="product" data-category="Elektr">
-
-<img src="https://images.unsplash.com/photo-1597766353939-4c6d6e6b4a8c?auto=format&fit=crop&w=600&q=80">
-
-<div class="product-info">
-
-<h3>Avtomobil akkumulyatori</h3>
-
-<p>12V avtomobil akkumulyatori</p>
-
-<div class="price">850 000 so‘m</div>
-
-<button onclick="addToCart('Akkumulyator',850000)">
-🛒 Savatga qo‘shish
-</button>
-
-</div>
-</div>
-
-
-<div class="product" data-category="Moy">
-
-<img src="https://images.unsplash.com/photo-1635784063381-6b9e6f7a9b8b?auto=format&fit=crop&w=600&q=80">
-
-<div class="product-info">
-
-<h3>Motor moyi</h3>
-
-<p>5W-40 sintetik motor moyi</p>
-
-<div class="price">450 000 so‘m</div>
-
-<button onclick="addToCart('Motor moyi',450000)">
-🛒 Savatga qo‘shish
-</button>
-
-</div>
-</div>
-
-
-<div class="product" data-category="Kuzov">
-
-<img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=600&q=80">
-
-<div class="product-info">
-
-<h3>Avtomobil farasi</h3>
-
-<p>LED old fara</p>
-
-<div class="price">650 000 so‘m</div>
-
-<button onclick="addToCart('Avtomobil farasi',650000)">
-🛒 Savatga qo‘shish
-</button>
-
-</div>
-</div>
-
-
-</div>
-
-</section>
-
-
-<section class="contact">
-
-<h2>Biz bilan bog‘laning</h2>
-
-<p>📞 Telefon: +998 90 123 45 67</p>
-
-<p>📍 Manzil: Namangan viloyati</p>
-
-<p>📲 Telegram: @avtoparts</p>
-
-<p>📸 Instagram: @avtoparts_uz</p>
-
-</section>
-
-
-<footer>
-
-© 2026 AUTOPARTS UZ. Barcha huquqlar himoyalangan.
-
-</footer>
-
-
-<!-- SAVAT -->
-
-<div class="cart-box" id="cartBox">
-
-<span class="close" onclick="closeCart()">×</span>
-
-<h2>🛒 Savat</h2>
-
-<div id="cartItems"></div>
-
-<div class="total">
-
-Jami:
-<span id="totalPrice">0</span> so‘m
-
-</div>
-
-<button class="order" onclick="orderWhatsApp()">
-📲 WhatsApp orqali buyurtma
-</button>
-
-</div>
-
-
-<script>
-
-let cart = [];
-
-
-/* SAVATGA QO‘SHISH */
-
-function addToCart(name, price) {
-
-    cart.push({
-        name: name,
-        price: price
-    });
-
-    updateCart();
-
-    alert(name + " savatga qo‘shildi!");
-
-}
-
-
-/* SAVATNI YANGILASH */
-
-function updateCart() {
-
-    document.getElementById("cartCount").innerText = cart.length;
-
-    let html = "";
-    let total = 0;
-
-    cart.forEach((item, index) => {
-
-        total += item.price;
-
-        html += `
-        <div class="cart-item">
-
-        <b>${item.name}</b>
-
-        <br>
-
-        ${item.price.toLocaleString()} so‘m
-
-        <br>
-
-        <button onclick="removeItem(${index})">
-        ❌ O‘chirish
-        </button>
-
+    <!-- YUQORI AXBOROT PANELI -->
+    <div class="topbar">
+        <div class="container topbar-inner">
+            <div class="topbar-items">
+                <span class="topbar-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    Namangan shahri, Boburshoh ko‘chasi, 42-uy
+                </span>
+                <a class="topbar-item" href="tel:+998901234567">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                    </svg>
+                    +998 90 123 45 67
+                </a>
+            </div>
+            <div class="topbar-hours">Ish vaqti: Dushanba — Shanba, 08:30 dan 19:30 gacha</div>
         </div>
-        `;
-
-    });
-
-    document.getElementById("cartItems").innerHTML = html;
-
-    document.getElementById("totalPrice").innerText =
-        total.toLocaleString();
-
-}
-
-
-/* O‘CHIRISH */
-
-function removeItem(index) {
-
-    cart.splice(index,1);
-
-    updateCart();
-
-}
-
-
-/* SAVATNI OCHISH */
-
-function openCart() {
-
-    document.getElementById("cartBox")
-    .classList.add("active");
-
-}
-
-
-/* SAVATNI YOPISH */
-
-function closeCart() {
-
-    document.getElementById("cartBox")
-    .classList.remove("active");
-
-}
-
-
-/* QIDIRISH */
-
-function searchProducts() {
-
-    let text =
-        document.getElementById("searchInput")
-        .value
-        .toLowerCase();
-
-    let products =
-        document.querySelectorAll(".product");
-
-    products.forEach(product => {
-
-        let name =
-            product.querySelector("h3")
-            .innerText
-            .toLowerCase();
-
-        if(name.includes(text)) {
-
-            product.style.display = "block";
-
-        } else {
-
-            product.style.display = "none";
-
-        }
-
-    });
-
-}
-
-
-/* KATEGORIYA */
-
-function filterProducts(category) {
-
-    let products =
-        document.querySelectorAll(".product");
-
-    products.forEach(product => {
-
-        if(product.dataset.category === category) {
-
-            product.style.display = "block";
-
-        } else {
-
-            product.style.display = "none";
-
-        }
-
-    });
-
-}
-
-
-/* BARCHASI */
-
-function showAll() {
-
-    let products =
-        document.querySelectorAll(".product");
-
-    products.forEach(product => {
-
-        product.style.display = "block";
-
-    });
-
-}
-
-
-/* MAHSULOTLARGA O‘TISH */
-
-function scrollToProducts() {
-
-    document.getElementById("products")
-    .scrollIntoView({
-        behavior: "smooth"
-    });
-
-}
-
-
-/* WHATSAPP */
-
-function orderWhatsApp() {
-
-    if(cart.length === 0) {
-
-        alert("Savat bo‘sh!");
-
-        return;
-
-    }
-
-    let message =
-        "Assalomu alaykum! Men quyidagi zapchastlarni buyurtma qilmoqchiman:%0A%0A";
-
-    let total = 0;
-
-    cart.forEach(item => {
-
-        message +=
-        "• " + item.name +
-        " - " +
-        item.price.toLocaleString() +
-        " so‘m%0A";
-
-        total += item.price;
-
-    });
-
-    message +=
-        "%0AJami: " +
-        total.toLocaleString() +
-        " so‘m";
-
-    /* BU YERGA O‘ZINGIZNING WHATSAPP RAQAMINGIZNI YOZING */
-
-    let phone = "998901234567";
-
-    window.open(
-        "https://wa.me/" +
-        phone +
-        "?text=" +
-        message,
-        "_blank"
-    );
-
-}
-
-</script>
-
+    </div>
+
+    <!-- ASOSIY SARLAVHA -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand" aria-label="AutoParts Uz bosh sahifasi">
+                <span class="brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                    </svg>
+                </span>
+                <span class="brand-text">
+                    <span class="brand-name">AutoParts <span>Uz</span></span>
+                    <span class="brand-sub">Avtomobil ehtiyot qismlari</span>
+                </span>
+            </a>
+
+            <div class="search-wrap">
+                <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <label for="searchInput" class="sr-only">Qism nomi, artikul yoki avtomobil modelini qidirish</label>
+                <input
+                    type="search"
+                    id="searchInput"
+                    class="search-input"
+                    placeholder="Qism nomi, artikul yoki model (masalan: Cobalt, filtr)..."
+                    autocomplete="off"
+                >
+                <button type="button" id="searchClear" class="search-clear" aria-label="Qidiruvni tozalash">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+
+            <nav class="desktop-nav" aria-label="Asosiy menyu">
+                <a href="#categories" class="nav-link">Kategoriyalar</a>
+                <a href="#products" class="nav-link">Katalog</a>
+                <a href="#services" class="nav-link">Yetkazib berish</a>
+                <a href="#contact" class="nav-link">Aloqa</a>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" id="cartOpenBtn" class="cart-btn" aria-label="Savatni ochish">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="9" cy="21" r="1"></circle>
+                        <circle cx="20" cy="21" r="1"></circle>
+                        <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                    </svg>
+                    <span class="cart-label">Savat</span>
+                    <span class="cart-badge" id="cartCount">0</span>
+                </button>
+
+                <button type="button" id="menuToggleBtn" class="menu-toggle" aria-label="Menyuni ochish" aria-expanded="false" aria-controls="mobileNavDrawer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBIL MENYU -->
+    <div id="mobileNavBackdrop" class="mobile-nav-backdrop" aria-hidden="true"></div>
+    <aside id="mobileNavDrawer" class="mobile-nav-drawer" aria-label="Mobil menyu" aria-hidden="true">
+        <div class="mobile-nav-header">
+            <span class="brand-name">AutoParts <span>Uz</span></span>
+            <button type="button" id="menuCloseBtn" class="icon-btn" aria-label="Menyuni yopish">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <div class="mobile-nav-links">
+            <a href="#categories" class="mobile-nav-link">Kategoriyalar</a>
+            <a href="#products" class="mobile-nav-link">Mahsulotlar katalogi</a>
+            <a href="#services" class="mobile-nav-link">Yetkazib berish va kafolat</a>
+            <a href="#contact" class="mobile-nav-link">Biz bilan bog‘lanish</a>
+        </div>
+        <div class="mobile-nav-footer">
+            <span>Telefon: +998 90 123 45 67</span>
+            <span>Manzil: Namangan shahri, Boburshoh ko‘chasi, 42</span>
+        </div>
+    </aside>
+
+    <main id="top">
+        <!-- BOSH BO‘LIM -->
+        <section class="hero">
+            <div class="container hero-grid">
+                <div>
+                    <div class="hero-kicker">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                            <path d="m9 12 2 2 4-4"></path>
+                        </svg>
+                        Original va kafolatlangan ehtiyot qismlar
+                    </div>
+                    <h1>Avtomobilingiz uchun ishonchli ehtiyot qismlar</h1>
+                    <p class="hero-lead">
+                        Chevrolet, Kia, Hyundai va Toyota avtomobillari uchun dvigatel, tormoz tizimi, elektr qismlari hamda sarflanuvchi materiallar. Namangan omboridan to‘g‘ridan-to‘g‘ri yetkazib beramiz.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#products" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <rect x="3" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="3" width="7" height="7"></rect>
+                                <rect x="14" y="14" width="7" height="7"></rect>
+                                <rect x="3" y="14" width="7" height="7"></rect>
+                            </svg>
+                            Katalogni ko‘rish
+                        </a>
+                        <a href="#contact" class="btn btn-secondary-dark">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                            </svg>
+                            Mutaxassis maslahati
+                        </a>
+                    </div>
+
+                    <div class="hero-trust">
+                        <div class="trust-item">
+                            <span class="trust-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="12" cy="8" r="6"></circle>
+                                    <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="trust-title">Rasmiy kafolat</div>
+                                <div class="trust-sub">12 oygacha almashtirish kafolati</div>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="1" y="3" width="15" height="13"></rect>
+                                    <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                    <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                    <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="trust-title">Tezkor yetkazish</div>
+                                <div class="trust-sub">Namanganda 2 soat ichida</div>
+                            </div>
+                        </div>
+                        <div class="trust-item">
+                            <span class="trust-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="trust-title">Aniq moslik</div>
+                                <div class="trust-sub">Artikul bo‘yicha tekshirish</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AVTOMOBIL BO‘YICHA TEZKOR TANLOV -->
+                <div class="finder-card">
+                    <div class="finder-header">
+                        <h2 class="finder-title">Avtomobil bo‘yicha qism tanlash</h2>
+                        <span class="finder-badge">Tezkor saralash</span>
+                    </div>
+                    <form id="quickFinderForm" class="finder-form">
+                        <div class="field-group">
+                            <label for="finderModel" class="field-label">Avtomobil rusumi</label>
+                            <select id="finderModel" class="field-control">
+                                <option value="all">Barcha modellar</option>
+                                <option value="Cobalt">Chevrolet Cobalt</option>
+                                <option value="Gentra">Chevrolet Gentra / Lacetti</option>
+                                <option value="Spark">Chevrolet Spark</option>
+                                <option value="Damas">Chevrolet Damas / Labo</option>
+                                <option value="Malibu">Chevrolet Malibu / Tracker</option>
+                                <option value="KiaHyundai">Kia / Hyundai</option>
+                            </select>
+                        </div>
+                        <div class="field-group">
+                            <label for="finderCategory" class="field-label">Tizim bo‘limi</label>
+                            <select id="finderCategory" class="field-control">
+                                <option value="all">Barcha bo‘limlar</option>
+                                <option value="Dvigatel">Dvigatel</option>
+                                <option value="Tormoz">Tormoz tizimi</option>
+                                <option value="Elektr">Elektr tizimi</option>
+                                <option value="Filtr">Filtrlar</option>
+                                <option value="Moy">Moy va suyuqliklar</option>
+                                <option value="Kuzov">Kuzov va yoritish</option>
+                                <option value="Yurish">Yurish qismi</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                            </svg>
+                            Mos qismlarni topish
+                        </button>
+                    </form>
+                    <div class="finder-stats">
+                        <div class="finder-stat">
+                            <strong>2 400+</strong>
+                            Ombordagi tayyor qismlar
+                        </div>
+                        <div class="finder-stat">
+                            <strong>500 000 so‘mdan</strong>
+                            Namanganda bepul yetkazish
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KATEGORIYALAR -->
+        <section class="section categories-section" id="categories">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Ehtiyot qismlar kategoriyalari</h2>
+                        <p class="section-subtitle">Kerakli bo‘limni tanlab, ombordagi mahsulotlarni darhol saralang</p>
+                    </div>
+                </div>
+
+                <div class="category-list" id="categoryList" role="group" aria-label="Kategoriyalar bo‘yicha saralash">
+                    <button type="button" class="category-btn active" data-category="all" aria-pressed="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="3" width="7" height="7"></rect>
+                            <rect x="14" y="14" width="7" height="7"></rect>
+                            <rect x="3" y="14" width="7" height="7"></rect>
+                        </svg>
+                        Barchasi
+                    </button>
+                    <button type="button" class="category-btn" data-category="Dvigatel" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01A1.65 1.65 0 0 0 10 3.09V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                        </svg>
+                        Dvigatel
+                    </button>
+                    <button type="button" class="category-btn" data-category="Tormoz" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <line x1="12" y1="3" x2="12" y2="6"></line>
+                            <line x1="12" y1="18" x2="12" y2="21"></line>
+                        </svg>
+                        Tormoz tizimi
+                    </button>
+                    <button type="button" class="category-btn" data-category="Elektr" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2" y="7" width="18" height="12" rx="2"></rect>
+                            <line x1="22" y1="11" x2="22" y2="15"></line>
+                            <path d="M11 10l-2 3h4l-2 3"></path>
+                        </svg>
+                        Elektr tizimi
+                    </button>
+                    <button type="button" class="category-btn" data-category="Filtr" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+                        </svg>
+                        Filtrlar
+                    </button>
+                    <button type="button" class="category-btn" data-category="Moy" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"></path>
+                        </svg>
+                        Moy va suyuqliklar
+                    </button>
+                    <button type="button" class="category-btn" data-category="Kuzov" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M5 17h14v-5l-2-5H7l-2 5v5z"></path>
+                            <circle cx="7.5" cy="17.5" r="1.5"></circle>
+                            <circle cx="16.5" cy="17.5" r="1.5"></circle>
+                        </svg>
+                        Kuzov va yoritish
+                    </button>
+                    <button type="button" class="category-btn" data-category="Yurish" aria-pressed="false">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <circle cx="12" cy="12" r="4"></circle>
+                            <line x1="12" y1="3" x2="12" y2="8"></line>
+                            <line x1="4.2" y1="16.5" x2="8.5" y2="14"></line>
+                            <line x1="19.8" y1="16.5" x2="15.5" y2="14"></line>
+                        </svg>
+                        Yurish qismi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- MAHSULOTLAR KATALOGI -->
+        <section class="section" id="products">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Mahsulotlar katalogi</h2>
+                        <p class="section-subtitle">Barcha narxlar so‘mda ko‘rsatilgan va QQS kiritilgan</p>
+                    </div>
+                </div>
+
+                <div class="catalog-toolbar">
+                    <div class="results-summary" id="resultsSummary">
+                        Jami <strong>0</strong> ta mahsulot ko‘rsatilmoqda
+                    </div>
+                    <div class="toolbar-controls">
+                        <label for="modelFilter" class="sr-only">Avtomobil rusumi bo‘yicha tanlash</label>
+                        <select id="modelFilter" class="toolbar-select">
+                            <option value="all">Barcha avtomobillar</option>
+                            <option value="Cobalt">Chevrolet Cobalt</option>
+                            <option value="Gentra">Chevrolet Gentra / Lacetti</option>
+                            <option value="Spark">Chevrolet Spark</option>
+                            <option value="Damas">Chevrolet Damas / Labo</option>
+                            <option value="Malibu">Chevrolet Malibu / Tracker</option>
+                            <option value="KiaHyundai">Kia / Hyundai</option>
+                        </select>
+
+                        <label for="sortSelect" class="sr-only">Saralash tartibi</label>
+                        <select id="sortSelect" class="toolbar-select">
+                            <option value="popular">Saralash: Ommabop</option>
+                            <option value="price-asc">Narx: Arzonidan qimmatiga</option>
+                            <option value="price-desc">Narx: Qimmatidan arzoniga</option>
+                            <option value="name-asc">Nomi bo‘yicha (A–Z)</option>
+                        </select>
+
+                        <button type="button" id="resetFiltersBtn" class="reset-filters-btn" hidden>
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <polyline points="1 4 1 10 7 10"></polyline>
+                                <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                            </svg>
+                            Tozalash
+                        </button>
+                    </div>
+                </div>
+
+                <div class="product-grid" id="productGrid"></div>
+
+                <div class="empty-state" id="emptyState" hidden>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <h3>So‘rov bo‘yicha mahsulot topilmadi</h3>
+                    <p>Qidiruv so‘zini o‘zgartirib ko‘ring yoki tanlangan filtrlarni tozalang.</p>
+                    <button type="button" id="emptyResetBtn" class="btn btn-outline">Barcha mahsulotlarni ko‘rsatish</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- XIZMAT VA YETKAZIB BERISH -->
+        <section class="section service-section" id="services">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <h2 class="section-title">Yetkazib berish va kafolat shartlari</h2>
+                        <p class="section-subtitle">Buyurtmalarni o‘z vaqtida va xavfsiz holatda yetkazib beramiz</p>
+                    </div>
+                </div>
+
+                <div class="service-grid">
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="1" y="3" width="15" height="13"></rect>
+                                <polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon>
+                                <circle cx="5.5" cy="18.5" r="2.5"></circle>
+                                <circle cx="18.5" cy="18.5" r="2.5"></circle>
+                            </svg>
+                        </div>
+                        <h3>Namangan va viloyatlar bo‘ylab</h3>
+                        <p>Namangan shahri ichida 500 000 so‘mdan yuqori xaridlar bepul yetkaziladi. Boshqa viloyatlarga kuryerlik xizmati orqali 1–2 ish kunida yuboramiz.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                                <path d="m9 12 2 2 4-4"></path>
+                            </svg>
+                        </div>
+                        <h3>Sifat va qaytarish kafolati</h3>
+                        <p>Har bir ehtiyot qism zavod nuqsoniga qarshi kafolatlanadi. O‘rnatilmagan va qadog‘i saqlangan mahsulotni 14 kun ichida almashtirish mumkin.</p>
+                    </article>
+
+                    <article class="service-card">
+                        <div class="service-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="5" width="20" height="14" rx="2"></rect>
+                                <line x1="2" y1="10" x2="22" y2="10"></line>
+                            </svg>
+                        </div>
+                        <h3>Qulay to‘lov usullari</h3>
+                        <p>Buyurtma yetkazilganda naqd pul, Uzcard va Humo kartalari, shuningdek yuridik shaxslar uchun pul o‘tkazish yo‘li bilan to‘lash imkoniyati mavjud.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ALOQA VA QAYTA QO‘NG‘IROQ -->
+        <section class="contact-section" id="contact">
+            <div class="container contact-grid">
+                <div class="contact-info">
+                    <h2>Biz bilan bog‘laning</h2>
+                    <p class="contact-lead">
+                        Avtomobilingizga mos ehtiyot qismni topishda ikkilanayotgan bo‘lsangiz, mutaxassislarimiz VIN-kod yoki artikul bo‘yicha aniq tanlab beradi.
+                    </p>
+
+                    <div class="contact-list">
+                        <div class="contact-row">
+                            <span class="contact-row-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="contact-row-label">Savdo bo‘limi telefoni</div>
+                                <div class="contact-row-value">+998 90 123 45 67</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <span class="contact-row-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                                    <circle cx="12" cy="10" r="3"></circle>
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="contact-row-label">Do‘kon va ombor manzili</div>
+                                <div class="contact-row-value">Namangan shahri, Boburshoh ko‘chasi, 42-uy</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <span class="contact-row-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <line x1="22" y1="2" x2="11" y2="13"></line>
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="contact-row-label">Telegram kanal va buyurtma</div>
+                                <div class="contact-row-value">@avtoparts_namangan</div>
+                            </div>
+                        </div>
+
+                        <div class="contact-row">
+                            <span class="contact-row-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                                </svg>
+                            </span>
+                            <div>
+                                <div class="contact-row-label">Instagram sahifamiz</div>
+                                <div class="contact-row-value">@avtoparts_uz</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="callback-card">
+                    <h3>Qism tanlash uchun so‘rov qoldiring</h3>
+                    <p class="callback-sub">Mutaxassisimiz 15 daqiqa ichida siz bilan bog‘lanib, narx va mavjudligini aniqlab beradi.</p>
+
+                    <form id="callbackForm" class="form-grid" novalidate>
+                        <div class="field-group">
+                            <label for="cbName" class="field-label field-label-light">Ismingiz</label>
+                            <input type="text" id="cbName" class="field-control field-control-light" placeholder="Masalan: Jasurbek Alimov">
+                            <span class="form-error" id="cbNameError"></span>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="cbPhone" class="field-label field-label-light">Telefon raqamingiz</label>
+                            <input type="tel" id="cbPhone" class="field-control field-control-light" placeholder="+998 90 123 45 67">
+                            <span class="form-error" id="cbPhoneError"></span>
+                        </div>
+
+                        <div class="field-group">
+                            <label for="cbNote" class="field-label field-label-light">Avtomobil rusumi va kerakli qism</label>
+                            <textarea id="cbNote" class="field-control field-control-light" placeholder="Masalan: Chevrolet Cobalt 2022, old amortizator jufti"></textarea>
+                            <span class="form-error" id="cbNoteError"></span>
+                        </div>
+
+                        <div id="cbStatus" class="form-status" role="status" aria-live="polite"></div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <line x1="22" y1="2" x2="11" y2="13"></line>
+                                <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                            </svg>
+                            So‘rov yuborish
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- QUYI QISM -->
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <div>© 2026 AutoParts Uz. Barcha huquqlar himoyalangan.</div>
+            <div>Namangan viloyati — O‘zbekiston bo‘ylab yetkazib berish</div>
+        </div>
+    </footer>
+
+    <!-- MAHSULOT TAFSILOTLARI MODALI -->
+    <div id="productModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="modalTitle">Mahsulot tafsilotlari</h3>
+                <button type="button" id="modalCloseBtn" class="icon-btn" aria-label="Oynani yopish">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- SAVAT TORTMASI -->
+    <div id="cartBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
+    <aside id="cartDrawer" class="cart-drawer" aria-label="Xarid savati" aria-hidden="true">
+        <div class="drawer-header">
+            <div class="drawer-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                Xarid savati
+            </div>
+            <button type="button" id="cartCloseBtn" class="icon-btn" aria-label="Savatni yopish">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+
+        <div class="drawer-body">
+            <div id="orderStatus" class="form-status" role="status" aria-live="polite" style="margin-bottom: 14px;"></div>
+
+            <div id="cartEmpty" class="cart-empty">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="9" cy="21" r="1"></circle>
+                    <circle cx="20" cy="21" r="1"></circle>
+                    <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                </svg>
+                <p>Hozircha savatingiz bo‘sh. Katalogdan kerakli ehtiyot qismlarni tanlang.</p>
+            </div>
+
+            <div id="cartItems" class="cart-items"></div>
+
+            <form id="checkoutForm" class="checkout-box" hidden novalidate>
+                <div class="field-group">
+                    <label for="deliveryRegion" class="field-label field-label-light">Yetkazib berish hududi</label>
+                    <select id="deliveryRegion" class="field-control field-control-light">
+                        <option value="namangan-city">Namangan shahri (20 000 so‘m; 500 000+ bepul)</option>
+                        <option value="namangan-region">Namangan viloyati tumanlari (30 000 so‘m)</option>
+                        <option value="uzbekistan">Boshqa viloyatlar — kuryerlik xizmati (45 000 so‘m)</option>
+                        <option value="pickup">Do‘kondan olib ketish (Bepul)</option>
+                    </select>
+                </div>
+
+                <div class="summary-row">
+                    <span>Mahsulotlar qiymati:</span>
+                    <strong id="subtotalPrice">0 so‘m</strong>
+                </div>
+                <div class="summary-row">
+                    <span>Yetkazib berish:</span>
+                    <strong id="deliveryPrice">0 so‘m</strong>
+                </div>
+                <div class="summary-row summary-total">
+                    <span>Jami to‘lov:</span>
+                    <strong id="totalPrice">0 so‘m</strong>
+                </div>
+
+                <div class="field-group">
+                    <label for="orderName" class="field-label field-label-light">Buyurtmachi ismi</label>
+                    <input type="text" id="orderName" class="field-control field-control-light" placeholder="Ism-familiyangiz">
+                    <span class="form-error" id="orderNameError"></span>
+                </div>
+
+                <div class="field-group">
+                    <label for="orderPhone" class="field-label field-label-light">Telefon raqami</label>
+                    <input type="tel" id="orderPhone" class="field-control field-control-light" placeholder="+998 90 123 45 67">
+                    <span class="form-error" id="orderPhoneError"></span>
+                </div>
+
+                <div class="drawer-footer-actions">
+                    <button type="submit" class="btn btn-primary">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                        Buyurtmani rasmiylashtirish
+                    </button>
+                    <button type="button" id="orderWhatsAppBtn" class="btn btn-outline">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path>
+                        </svg>
+                        WhatsApp orqali yuborish
+                    </button>
+                </div>
+            </form>
+        </div>
+    </aside>
+
+    <!-- BILDIRISHNOMA -->
+    <div id="toast" class="toast" role="status" aria-live="polite">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+        </svg>
+        <span id="toastText"></span>
+    </div>
+
+    <script src="app.js"></script>
 </body>
 </html>
