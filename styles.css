@@ -684,7 +684,7 @@ textarea.field-control-light {
 
 .finder-stats {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: 1fr;
     gap: 10px;
     margin-top: 6px;
     padding-top: 14px;

@@ -39,7 +39,7 @@
             popularRank: 1,
             illustration: "oil-filter",
             shortDesc: "Dvigatel moyini mayda zarrachalardan tozalovchi asl filtr.",
-            fullDesc: "Yuqori bosimga chidamli korpus va ko‘p qatlamli filtr qog‘ozi dvigatelning sovuq ishga tushishida ham barqaror moy oqimini ta’minlaydi."
+            fullDesc: "Yuqori bosimga chidamli korpus va koʻp qatlamli filtr qogʻozi dvigatelning sovuq ishga tushishida ham barqaror moy oqimini taʼminlaydi."
         },
         {
             id: "brake-pads-hiq",
@@ -55,8 +55,8 @@
             warranty: "6 oy kafolat",
             popularRank: 2,
             illustration: "brake-pad",
-            shortDesc: "Shovqinsiz ishlovchi yarim keramik old tormoz kolodkalari to‘plami.",
-            fullDesc: "Tormoz diskini yemirmaydi, yuqori haroratda samaradorligini yo‘qotmaydi va shahar hamda trassa sharoitida bir tekis tormozlanish beradi."
+            shortDesc: "Shovqinsiz ishlovchi yarim keramik old tormoz kolodkalari toʻplami.",
+            fullDesc: "Tormoz diskini yemirmaydi, yuqori haroratda samaradorligini yoʻqotmaydi va shahar hamda trassa sharoitida bir tekis tormozlanish beradi."
         },
         {
             id: "generator-valeo",
@@ -72,8 +72,8 @@
             warranty: "12 oy kafolat",
             popularRank: 3,
             illustration: "generator",
-            shortDesc: "100 amperli kuchlanish regulyatorli to‘liq yig‘ilgan generator.",
-            fullDesc: "Konditsioner va qo‘shimcha elektr jihozlari yoqilgan paytda ham akkumulyatorni barqaror zaryadlash uchun mo‘ljallangan."
+            shortDesc: "100 amperli kuchlanish regulyatorli toʻliq yigʻilgan generator.",
+            fullDesc: "Konditsioner va qoʻshimcha elektr jihozlari yoqilgan paytda ham akkumulyatorni barqaror zaryadlash uchun moʻljallangan."
         },
         {
             id: "battery-delkor",
@@ -89,8 +89,8 @@
             warranty: "12 oy kafolat",
             popularRank: 4,
             illustration: "battery",
-            shortDesc: "Xizmat ko‘rsatishni talab qilmaydigan kalsiy texnologiyali akkumulyator.",
-            fullDesc: "550A sovuq ishga tushirish toki qishki ob-havoda ham dvigatelni oson o‘t oldirishga yordam beradi."
+            shortDesc: "Xizmat koʻrsatishni talab qilmaydigan kalsiy texnologiyali akkumulyator.",
+            fullDesc: "550A sovuq ishga tushirish toki qishki ob-havoda ham dvigatelni oson oʻt oldirishga yordam beradi."
         },
         {
             id: "motor-oil-castrol",
@@ -106,12 +106,12 @@
             warranty: "Sertifikatlangan",
             popularRank: 5,
             illustration: "motor-oil",
-            shortDesc: "To‘liq sintetik 5W-40 dvigatel moyi, API SN/CF standarti.",
-            fullDesc: "Dvigatel qismlarida himoya qatlami hosil qilib, ishqalanishni kamaytiradi va moy almashtirish oralig‘ida xususiyatini saqlaydi."
+            shortDesc: "Toʻliq sintetik 5W-40 dvigatel moyi, API SN/CF standarti.",
+            fullDesc: "Dvigatel qismlarida himoya qatlami hosil qilib, ishqalanishni kamaytiradi va moy almashtirish oraligʻida xususiyatini saqlaydi."
         },
         {
             id: "led-headlight-depo",
-            name: "Old LED fara (o‘ng / chap)",
+            name: "Old LED fara (oʻng / chap)",
             oem: "OEM 42407121",
             category: "Kuzov",
             brand: "Depo",
@@ -123,12 +123,12 @@
             warranty: "6 oy kafolat",
             popularRank: 6,
             illustration: "headlight",
-            shortDesc: "Aniq yorug‘lik chegarasiga ega mustahkam polikarbonat fara.",
-            fullDesc: "Namlik va changdan himoyalangan korpus, zavod mahkamlash nuqtalariga to‘liq mos keladi."
+            shortDesc: "Aniq yorugʻlik chegarasiga ega mustahkam polikarbonat fara.",
+            fullDesc: "Namlik va changdan himoyalangan korpus, zavod mahkamlash nuqtalariga toʻliq mos keladi."
         },
         {
             id: "spark-plugs-ngk",
-            name: "Iridium shamlar to‘plami (4 dona)",
+            name: "Iridium shamlar toʻplami (4 dona)",
             oem: "NGK-IFR6E11",
             category: "Elektr",
             brand: "NGK",
@@ -140,8 +140,8 @@
             warranty: "6 oy kafolat",
             popularRank: 7,
             illustration: "spark-plug",
-            shortDesc: "Yoqilg‘i yonishini yaxshilovchi uzoq xizmat muddatli shamlar.",
-            fullDesc: "Gaz (metan/propan) va benzin tizimida barqaror uchqun beradi hamda yonilg‘i sarfini me’yorida ushlab turadi."
+            shortDesc: "Yoqilgʻi yonishini yaxshilovchi uzoq xizmat muddatli shamlar.",
+            fullDesc: "Gaz (metan/propan) va benzin tizimida barqaror uchqun beradi hamda yonilgʻi sarfini meʼyorida ushlab turadi."
         },
         {
             id: "shock-absorber-kyb",
@@ -157,7 +157,7 @@
             warranty: "12 oy kafolat",
             popularRank: 8,
             illustration: "shock-absorber",
-            shortDesc: "Yo‘l notekisliklarini yumshoq qabul qiluvchi ikki quvurli amortizator.",
+            shortDesc: "Yoʻl notekisliklarini yumshoq qabul qiluvchi ikki quvurli amortizator.",
             fullDesc: "Burilishlarda kuzov chayqalishini kamaytiradi va avtomobil boshqaruvini barqarorlashtiradi."
         },
         {
@@ -174,12 +174,12 @@
             warranty: "6 oy kafolat",
             popularRank: 9,
             illustration: "air-filter",
-            shortDesc: "Changli yo‘llar uchun yuqori sig‘imli dvigatel havo filtri.",
-            fullDesc: "Dvigatel silindrlariga toza havo kirishini ta’minlab, yonilg‘i aralashmasi samaradorligini oshiradi."
+            shortDesc: "Changli yoʻllar uchun yuqori sigʻimli dvigatel havo filtri.",
+            fullDesc: "Dvigatel silindrlariga toza havo kirishini taʼminlab, yonilgʻi aralashmasi samaradorligini oshiradi."
         },
         {
             id: "timing-belt-gates",
-            name: "GRM tishli remeni to‘plami",
+            name: "GRM tishli remeni toʻplami",
             oem: "GTS-K015603",
             category: "Dvigatel",
             brand: "Gates",
@@ -191,8 +191,8 @@
             warranty: "12 oy kafolat",
             popularRank: 10,
             illustration: "timing-belt",
-            shortDesc: "Roliklari bilan birga to‘liq GRM tasma to‘plami.",
-            fullDesc: "Mustahkamlangan shisha tolali kord yuqori aylanishlarda cho‘zilishning oldini oladi."
+            shortDesc: "Roliklari bilan birga toʻliq GRM tasma toʻplami.",
+            fullDesc: "Mustahkamlangan shisha tolali kord yuqori aylanishlarda choʻzilishning oldini oladi."
         }
     ];
 
@@ -286,7 +286,7 @@
     }
 
     function formatPrice(value) {
-        return Number(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so‘m";
+        return Number(value).toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " soʻm";
     }
 
     function escapeHtml(str) {
@@ -434,7 +434,7 @@
             state.sort !== "popular";
 
         el.resetFiltersBtn.hidden = !hasActiveFilter;
-        el.resultsSummary.innerHTML = `Jami <strong>${items.length}</strong> ta mahsulot ko‘rsatilmoqda`;
+        el.resultsSummary.innerHTML = `Jami <strong>${items.length}</strong> ta mahsulot koʻrsatilmoqda`;
 
         if (items.length === 0) {
             el.productGrid.innerHTML = "";
@@ -472,7 +472,7 @@
                                         <circle cx="20" cy="21" r="1"></circle>
                                         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                                     </svg>
-                                    Savatga qo‘shish
+                                    Savatga qoʻshish
                                 </button>
                                 <button type="button" class="btn-detail" data-detail-id="${escapeHtml(product.id)}">
                                     Batafsil
@@ -526,7 +526,7 @@
 
         saveCart();
         renderCart();
-        showToast(`${product.name} savatga qo‘shildi`);
+        showToast(`${product.name} savatga qoʻshildi`);
     }
 
     function updateCartQuantity(productId, delta) {
@@ -588,7 +588,7 @@
                                 <div class="cart-item-title">${escapeHtml(product.name)}</div>
                                 <div class="cart-item-oem">${escapeHtml(product.oem)} • ${formatPrice(product.price)}</div>
                             </div>
-                            <button type="button" class="remove-btn" data-remove-id="${escapeHtml(product.id)}" aria-label="${escapeHtml(product.name)}ni o‘chirish">
+                            <button type="button" class="remove-btn" data-remove-id="${escapeHtml(product.id)}" aria-label="${escapeHtml(product.name)}ni oʻchirish">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                                     <polyline points="3 6 5 6 21 6"></polyline>
                                     <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path>
@@ -691,7 +691,7 @@
                         <circle cx="20" cy="21" r="1"></circle>
                         <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
                     </svg>
-                    Savatga qo‘shish
+                    Savatga qoʻshish
                 </button>
             </div>
         `;
@@ -840,7 +840,7 @@
                 valid = false;
             }
             if (!isValidUzPhone(phone)) {
-                el.orderPhoneError.textContent = "Telefon raqamini to‘g‘ri kiriting (masalan: +998 90 123 45 67).";
+                el.orderPhoneError.textContent = "Telefon raqamini toʻgʻri kiriting (masalan: +998 90 123 45 67).";
                 valid = false;
             }
             if (state.cart.length === 0 || !valid) return;
@@ -854,7 +854,7 @@
             renderCart();
 
             showToast(`Buyurtma #${orderNumber} qabul qilindi!`);
-            el.orderStatus.textContent = `Rahmat, ${name}! Buyurtma #${orderNumber} (${totalText}) qabul qilindi. Operatorimiz tez orada bog‘lanadi.`;
+            el.orderStatus.textContent = `Rahmat, ${name}! Buyurtma #${orderNumber} (${totalText}) qabul qilindi. Operatorimiz tez orada bogʻlanadi.`;
             el.orderStatus.className = "form-status success";
         });
 
@@ -873,13 +873,13 @@
             const delivery = calculateDeliveryFee(subtotal);
             const regionLabel = el.deliveryRegion.options[el.deliveryRegion.selectedIndex].text;
             const message = [
-                "Assalomu alaykum! AutoParts Uz do‘konidan buyurtma:",
+                "Assalomu alaykum! Detalchi doʻkonidan buyurtma:",
                 "",
                 ...lines,
                 "",
                 `Hudud: ${regionLabel}`,
                 `Yetkazib berish: ${delivery === 0 ? "Bepul" : formatPrice(delivery)}`,
-                `Jami to‘lov: ${formatPrice(subtotal + delivery)}`
+                `Jami toʻlov: ${formatPrice(subtotal + delivery)}`
             ].join("\n");
 
             const url = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
@@ -917,7 +917,7 @@
                 valid = false;
             }
             if (!isValidUzPhone(phone)) {
-                el.cbPhoneError.textContent = "O‘zbekiston telefon raqamini to‘g‘ri kiriting (+998 ...).";
+                el.cbPhoneError.textContent = "Oʻzbekiston telefon raqamini toʻgʻri kiriting (+998 ...).";
                 valid = false;
             }
             if (note.length < 4) {
@@ -928,9 +928,9 @@
             if (!valid) return;
 
             el.callbackForm.reset();
-            el.cbStatus.textContent = `So‘rovingiz qabul qilindi, ${name}. Mutaxassisimiz 15 daqiqa ichida ${phone} raqamiga qo‘ng‘iroq qiladi.`;
+            el.cbStatus.textContent = `Soʻrovingiz qabul qilindi, ${name}. Mutaxassisimiz 15 daqiqa ichida ${phone} raqamiga qoʻngʻiroq qiladi.`;
             el.cbStatus.className = "form-status success";
-            showToast("So‘rovingiz muvaffaqiyatli yuborildi");
+            showToast("Soʻrovingiz muvaffaqiyatli yuborildi");
         });
 
         document.addEventListener("keydown", (event) => {

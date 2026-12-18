@@ -1,17 +1,31 @@
-# AutoParts Uz — Avtomobil ehtiyot qismlari do‘koni
+# Detalchi — avtomobil ehtiyot qismlari doʻkoni
 
-Namangan va O‘zbekiston bo‘ylab avtomobil ehtiyot qismlarini tanlash va buyurtma berish uchun yaratilgan veb-do‘kon loyihasi.
+Namangandagi avtomobil ehtiyot qismlari doʻkoni uchun sayt: katalog, avtomobil boʻyicha qidiruv, savat va buyurtma.
 
-## Asosiy imkoniyatlar
+Detalchi — oʻylab topilgan doʻkon, sayt portfolio uchun UI namunasi. Narxlar, manzil va mahsulotlar namuna sifatida yozilgan.
 
-- **Avtomobil va kategoriya bo‘yicha qidiruv:** Qism nomi, OEM artikul raqami, ishlab chiqaruvchi brend yoki avtomobil rusumi (Chevrolet Cobalt, Gentra, Spark, Damas, Malibu, Kia/Hyundai) bo‘yicha tezkor qidirish va saralash.
-- **Mahsulot tafsilotlari oynasi:** Har bir ehtiyot qism uchun texnik chizma, artikul kodi, moslik ma’lumotlari va kafolat muddati.
-- **Xarid savati va yetkazib berish hisoblagichi:** Miqdorni boshqarish, `localStorage` orqali savatni saqlash, hududga qarab yetkazib berish narxini avtomatik hisoblash va buyurtmani rasmiylashtirish.
-- **Inline tekshiruvli shakllar:** Sahifa yangilanmasdan ishlaydigan qayta qo‘ng‘iroq so‘rovi va buyurtma shakllari.
-- **Moslashuvchan dizayn:** Mobil telefonlar va kompyuter ekranlariga to‘liq moslashgan interfeys hamda ichki SVG piktogrammalar.
+Sayt: https://qodirovtoirbektts-jpg.github.io/kelajak-sari/
 
-## Fayllar tuzilmasi
+![Sayt koʻrinishi](./preview.png)
 
-- `index.html` — do‘konning asosiy sahifasi (`30.09.2026.index.html` bilan sinxronlashtirilgan)
-- `styles.css` — barcha uslublar va moslashuvchan tartib qoidalari
-- `app.js` — katalog, filtrlash, modal oyna, savat va shakl tekshiruvi mantiqi
+## Saytda nimalar bor
+
+- Qidiruv: qism nomi, OEM artikul, ishlab chiqaruvchi yoki avtomobil rusumi (Cobalt, Gentra, Spark, Damas, Malibu, Kia/Hyundai) boʻyicha.
+- Kategoriya va avtomobil boʻyicha filtr, narx va ommabopligi boʻyicha saralash.
+- Mahsulot oynasi: artikul, qaysi avtomobillarga mosligi, kafolat muddati.
+- Savat: miqdorni oʻzgartirish, brauzerda saqlanadi, hududga qarab yetkazib berish narxi hisoblanadi (Namanganda 500 000 soʻmdan ortiq buyurtma — bepul).
+- Qayta qoʻngʻiroq va buyurtma formalari, maydonlar tekshiriladi.
+
+## Ishga tushirish
+
+`index.html` faylini brauzerda oching.
+
+## Fayllar
+
+- `index.html` — sahifa
+- `styles.css` — uslublar
+- `app.js` — katalog, filtr, savat va formalar
+
+## Texnologiyalar
+
+HTML, CSS, oddiy JavaScript. Ikonkalar — ichki SVG.
